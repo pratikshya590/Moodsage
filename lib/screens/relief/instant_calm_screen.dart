@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../core/routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -59,7 +61,11 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDialogState) => AlertDialog(
-          icon: const Icon(Icons.menu_book, color: AppColors.primaryGreen, size: 36),
+          icon: const Icon(
+            Icons.menu_book,
+            color: AppColors.primaryGreen,
+            size: 36,
+          ),
           content: Text(
             _quotes[_quoteIndex % _quotes.length],
             textAlign: TextAlign.center,
@@ -101,7 +107,8 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
                       icon: Icons.air,
                       circle: _greenCircle,
                       title: 'Breathing Exercise',
-                      text: 'Follow a guided breathing exercise to relax your body '
+                      text:
+                          'Follow a guided breathing exercise to relax your body '
                           'and slow your mind.',
                       button: _pillButton('Start', _startBreathing),
                       footer: _duration('60 seconds'),
@@ -113,7 +120,8 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
                       icon: Icons.self_improvement,
                       circle: _beigeCircle,
                       title: 'Gentle Yoga',
-                      text: 'Try simple yoga stretches to release tension and '
+                      text:
+                          'Try simple yoga stretches to release tension and '
                           'reconnect with your body.',
                       button: _pillButton('Start', _startYoga),
                       footer: _duration('5 minutes'),
@@ -132,7 +140,8 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
                       icon: Icons.music_note,
                       circle: _beigeCircle,
                       title: 'Calming Music',
-                      text: 'Listen to soothing sounds and peaceful music to create '
+                      text:
+                          'Listen to soothing sounds and peaceful music to create '
                           'a relaxing atmosphere.',
                       button: _pillButton('Play Music', _openMusic),
                       footer: Wrap(
@@ -153,7 +162,8 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
                       icon: Icons.menu_book,
                       circle: _greenCircle,
                       title: 'Inspirational Quotes',
-                      text: 'Read a comforting thought or gentle affirmation to '
+                      text:
+                          'Read a comforting thought or gentle affirmation to '
                           'encourage a positive mindset.',
                       button: _pillButton('View Quote', _showQuote),
                     ),
@@ -176,14 +186,18 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
         Align(
           alignment: Alignment.topLeft,
           child: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new, size: 24),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              size: 22,
+              color: Colors.black,
+            ),
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.white.withValues(alpha: 0.85),
+            ),
             onPressed: () => Navigator.maybePop(context),
           ),
         ),
-        const Align(
-          alignment: Alignment.topRight,
-          child: AppLogo(height: 80),
-        ),
+        const Align(alignment: Alignment.topRight, child: AppLogo(height: 80)),
         Padding(
           padding: const EdgeInsets.only(top: 130),
           child: Row(
@@ -241,7 +255,10 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
             fit: BoxFit.scaleDown,
             child: Text(
               title,
-              style: AppTextStyles.heading.copyWith(fontSize: 20, color: Colors.black),
+              style: AppTextStyles.heading.copyWith(
+                fontSize: 20,
+                color: Colors.black,
+              ),
             ),
           ),
           const SizedBox(height: 6),
@@ -256,10 +273,7 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
           const Spacer(),
           const SizedBox(height: 10),
           button,
-          if (footer != null) ...[
-            const SizedBox(height: 8),
-            footer,
-          ],
+          if (footer != null) ...[const SizedBox(height: 8), footer],
         ],
       ),
     );
@@ -268,7 +282,9 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
   Widget _pillButton(String label, VoidCallback onTap) {
     return Material(
       color: AppColors.primaryGreen,
-      shape: const StadiumBorder(side: BorderSide(color: AppColors.lightGreenBorder)),
+      shape: const StadiumBorder(
+        side: BorderSide(color: AppColors.lightGreenBorder),
+      ),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: onTap,
@@ -277,7 +293,10 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(label, style: GoogleFonts.inter(fontSize: 15, color: Colors.white)),
+              Text(
+                label,
+                style: GoogleFonts.inter(fontSize: 15, color: Colors.white),
+              ),
               const SizedBox(width: 8),
               const Icon(Icons.arrow_forward, size: 18, color: Colors.white),
             ],
@@ -291,9 +310,16 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        const Icon(Icons.timer_outlined, size: 18, color: AppColors.mediumGreen),
+        const Icon(
+          Icons.timer_outlined,
+          size: 18,
+          color: AppColors.mediumGreen,
+        ),
         const SizedBox(width: 6),
-        Text(text, style: GoogleFonts.inter(fontSize: 12, color: AppColors.textDark)),
+        Text(
+          text,
+          style: GoogleFonts.inter(fontSize: 12, color: AppColors.textDark),
+        ),
       ],
     );
   }
@@ -442,8 +468,8 @@ class _BreathingExercisePageState extends State<_BreathingExercisePage> {
     final label = _finished
         ? 'Well done 🌿'
         : (_running || _elapsed > 0)
-            ? _phase
-            : 'Tap Start';
+        ? _phase
+        : 'Tap Start';
     final timeLeft =
         '${_secondsLeft ~/ 60}:${(_secondsLeft % 60).toString().padLeft(2, '0')}';
 
@@ -454,12 +480,22 @@ class _BreathingExercisePageState extends State<_BreathingExercisePage> {
             Align(
               alignment: Alignment.topLeft,
               child: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new, size: 24),
+                icon: const Icon(
+                  Icons.arrow_back_ios_new,
+                  size: 22,
+                  color: Colors.black,
+                ),
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.white.withValues(alpha: 0.85),
+                ),
                 onPressed: () => Navigator.maybePop(context),
               ),
             ),
             const SizedBox(height: 10),
-            Text('Breathing Exercise', style: AppTextStyles.heading.copyWith(fontSize: 32)),
+            Text(
+              'Breathing Exercise',
+              style: AppTextStyles.heading.copyWith(fontSize: 32),
+            ),
             const SizedBox(height: 6),
             Text(
               'Follow the circle: in for 4, hold for 2, out for 6.',
@@ -491,8 +527,13 @@ class _BreathingExercisePageState extends State<_BreathingExercisePage> {
             ),
             const SizedBox(height: 24),
             Text(
-              _finished ? 'You finished 60 seconds of calm breathing.' : '$timeLeft left',
-              style: GoogleFonts.inter(fontSize: 16, color: AppColors.darkGreen),
+              _finished
+                  ? 'You finished 60 seconds of calm breathing.'
+                  : '$timeLeft left',
+              style: GoogleFonts.inter(
+                fontSize: 16,
+                color: AppColors.darkGreen,
+              ),
             ),
             const Spacer(),
             Padding(
@@ -510,7 +551,11 @@ class _BreathingExercisePageState extends State<_BreathingExercisePage> {
                       width: 130,
                       child: ElevatedButton(
                         onPressed: _running ? _pause : _start,
-                        child: Text(_running ? 'Pause' : (_elapsed > 0 ? 'Resume' : 'Start')),
+                        child: Text(
+                          _running
+                              ? 'Pause'
+                              : (_elapsed > 0 ? 'Resume' : 'Start'),
+                        ),
                       ),
                     ),
                     if (_elapsed > 0) ...[
@@ -533,7 +578,6 @@ class _BreathingExercisePageState extends State<_BreathingExercisePage> {
     );
   }
 }
-
 
 // ======================================================================
 // Gentle Yoga: 5 beginner poses, one per page, each with a picture.
@@ -653,11 +697,21 @@ class _GentleYogaPageState extends State<_GentleYogaPage> {
             Align(
               alignment: Alignment.topLeft,
               child: IconButton(
-                icon: const Icon(Icons.arrow_back_ios_new, size: 24),
+                icon: const Icon(
+                  Icons.arrow_back_ios_new,
+                  size: 22,
+                  color: Colors.black,
+                ),
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.white.withValues(alpha: 0.85),
+                ),
                 onPressed: () => Navigator.maybePop(context),
               ),
             ),
-            Text('Gentle Yoga', style: AppTextStyles.heading.copyWith(fontSize: 32)),
+            Text(
+              'Gentle Yoga',
+              style: AppTextStyles.heading.copyWith(fontSize: 32),
+            ),
             const SizedBox(height: 4),
             Text(
               'Pose ${_index + 1} of ${_poses.length}',
@@ -684,7 +738,9 @@ class _GentleYogaPageState extends State<_GentleYogaPage> {
                   width: active ? 18 : 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: active ? AppColors.primaryGreen : AppColors.lightGreenBorder,
+                    color: active
+                        ? AppColors.primaryGreen
+                        : AppColors.lightGreenBorder,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 );
@@ -729,13 +785,20 @@ class _GentleYogaPageState extends State<_GentleYogaPage> {
               decoration: BoxDecoration(
                 color: const Color(0xFFF9F9F9),
                 borderRadius: BorderRadius.circular(28),
-                border: Border.all(color: AppColors.lightGreenBorder, width: 1.5),
+                border: Border.all(
+                  color: AppColors.lightGreenBorder,
+                  width: 1.5,
+                ),
               ),
               child: Image.asset(
                 pose.image,
                 fit: BoxFit.contain,
                 errorBuilder: (context, error, stackTrace) => const Center(
-                  child: Icon(Icons.self_improvement, size: 120, color: AppColors.primaryGreen),
+                  child: Icon(
+                    Icons.self_improvement,
+                    size: 120,
+                    color: AppColors.primaryGreen,
+                  ),
                 ),
               ),
             ),
@@ -746,7 +809,11 @@ class _GentleYogaPageState extends State<_GentleYogaPage> {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Icon(Icons.timer_outlined, size: 18, color: AppColors.mediumGreen),
+              const Icon(
+                Icons.timer_outlined,
+                size: 18,
+                color: AppColors.mediumGreen,
+              ),
               const SizedBox(width: 6),
               Text(pose.time, style: GoogleFonts.inter(fontSize: 13)),
             ],

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../core/routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -39,7 +40,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
   // ---------- Daily reminder ----------
 
   Future<void> _toggleReminder(bool on) async {
-    final active = await ReminderService.instance.update(on: on, at: _reminderTime);
+    final active = await ReminderService.instance.update(
+      on: on,
+      at: _reminderTime,
+    );
     if (!mounted) return;
     setState(() => _reminderOn = active);
     _showReminderMessage(on: on, active: active);
@@ -74,8 +78,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } else if (active) {
       _showMessage('Daily reminder set for ${_formatTime(_reminderTime)}');
     } else {
-      _showMessage('Please allow notifications for Moodsage in your phone settings.',
-          error: true);
+      _showMessage(
+        'Please allow notifications for Moodsage in your phone settings.',
+        error: true,
+      );
     }
   }
 
@@ -103,7 +109,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _confirmReset() async {
     final ok = await _confirmDialog(
       title: 'Reset app data?',
-      message: 'All your mood entries will be deleted permanently. '
+      message:
+          'All your mood entries will be deleted permanently. '
           'Your account, name and PIN will stay.',
       action: 'Delete all',
     );
@@ -200,20 +207,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _header() {
     return Stack(
       children: [
-        const Align(
-          alignment: Alignment.topRight,
-          child: AppLogo(height: 100),
-        ),
+        const Align(alignment: Alignment.topRight, child: AppLogo(height: 100)),
         Padding(
           padding: const EdgeInsets.only(top: 130, left: 8),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Settings', style: AppTextStyles.heading.copyWith(fontSize: 40)),
+              Text(
+                'Settings',
+                style: AppTextStyles.heading.copyWith(fontSize: 40),
+              ),
               const SizedBox(height: 4),
               Text(
                 'Manage your app preferences\nand account settings.',
-                style: AppTextStyles.subtitle.copyWith(fontSize: 15, height: 1.3),
+                style: AppTextStyles.subtitle.copyWith(
+                  fontSize: 15,
+                  height: 1.3,
+                ),
               ),
             ],
           ),
@@ -237,7 +247,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 Text('Daily reminder', style: _titleStyle),
                 const SizedBox(height: 6),
-                Text('Get a gentle nudge to check in with your mood.', style: _subtitleStyle),
+                Text(
+                  'Get a gentle nudge to check in with your mood.',
+                  style: _subtitleStyle,
+                ),
               ],
             ),
           ),
@@ -257,7 +270,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Opacity(
                   opacity: _reminderOn ? 1 : 0.5,
                   child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
                     decoration: BoxDecoration(
                       color: _timeChip,
                       borderRadius: BorderRadius.circular(20),
@@ -265,13 +281,24 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        const Icon(Icons.access_time, size: 18, color: AppColors.darkGreen),
+                        const Icon(
+                          Icons.access_time,
+                          size: 18,
+                          color: AppColors.darkGreen,
+                        ),
                         const SizedBox(width: 6),
                         Text(
                           _formatTime(_reminderTime),
-                          style: GoogleFonts.inter(fontSize: 14, color: AppColors.darkGreen),
+                          style: GoogleFonts.inter(
+                            fontSize: 14,
+                            color: AppColors.darkGreen,
+                          ),
                         ),
-                        const Icon(Icons.chevron_right, size: 18, color: AppColors.darkGreen),
+                        const Icon(
+                          Icons.chevron_right,
+                          size: 18,
+                          color: AppColors.darkGreen,
+                        ),
                       ],
                     ),
                   ),
@@ -345,7 +372,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Reset app data', style: _titleStyle.copyWith(color: _red)),
+                    Text(
+                      'Reset app data',
+                      style: _titleStyle.copyWith(color: _red),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       'This will delete all your mood entries and reset the app.',
@@ -366,14 +396,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   // Shows the time as e.g. "8:00 PM" on every phone (never "20:00")
   String _formatTime(TimeOfDay t) =>
-      MaterialLocalizations.of(context).formatTimeOfDay(t, alwaysUse24HourFormat: false);
+      MaterialLocalizations.of(context)
+          .formatTimeOfDay(t, alwaysUse24HourFormat: false);
 
   TextStyle get _titleStyle => AppTextStyles.heading.copyWith(fontSize: 22);
 
-  TextStyle get _subtitleStyle =>
-      GoogleFonts.inter(fontSize: 14, height: 1.3, color: AppColors.mediumGreen);
+  TextStyle get _subtitleStyle => GoogleFonts.inter(
+    fontSize: 14,
+    height: 1.3,
+    color: AppColors.mediumGreen,
+  );
 
-  Widget _iconCircle(IconData icon, Color color, {Color iconColor = Colors.black}) {
+  Widget _iconCircle(
+    IconData icon,
+    Color color, {
+    Color iconColor = Colors.black,
+  }) {
     return Container(
       width: 56,
       height: 56,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+
 import '../../core/constants/moods.dart';
 import '../../core/routes.dart';
 import '../../core/theme/app_colors.dart';
@@ -72,7 +73,11 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
     if (Navigator.canPop(context)) {
       Navigator.pop(context);
     } else {
-      Navigator.pushNamedAndRemoveUntil(context, AppRoutes.history, (r) => false);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        AppRoutes.history,
+        (r) => false,
+      );
     }
   }
 
@@ -87,11 +92,7 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
           child: ListView(
             physics: const AlwaysScrollableScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-            children: [
-              _header(),
-              const SizedBox(height: 8),
-              ..._body(),
-            ],
+            children: [_header(), const SizedBox(height: 8), ..._body()],
           ),
         ),
       ),
@@ -107,7 +108,14 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
           Align(
             alignment: Alignment.topLeft,
             child: IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new, size: 24),
+              icon: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 22,
+                color: Colors.black,
+              ),
+              style: IconButton.styleFrom(
+                backgroundColor: Colors.white.withValues(alpha: 0.85),
+              ),
               onPressed: _goToHistory,
             ),
           ),
@@ -158,7 +166,11 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
       Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          const Icon(Icons.calendar_today_outlined, size: 24, color: Colors.black),
+          const Icon(
+            Icons.calendar_today_outlined,
+            size: 24,
+            color: Colors.black,
+          ),
           const SizedBox(width: 10),
           Text(range, style: AppTextStyles.heading.copyWith(fontSize: 18)),
         ],
@@ -184,8 +196,11 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
             width: 260,
             child: PrimaryButton(
               text: 'Log a mood',
-              onPressed: () =>
-                  Navigator.pushNamedAndRemoveUntil(context, AppRoutes.home, (r) => false),
+              onPressed: () => Navigator.pushNamedAndRemoveUntil(
+                context,
+                AppRoutes.home,
+                (r) => false,
+              ),
             ),
           ),
         ),
@@ -201,14 +216,21 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
       Center(
         child: SizedBox(
           width: double.infinity,
-          child: PrimaryButton(text: 'View full history', onPressed: _goToHistory),
+          child: PrimaryButton(
+            text: 'View full history',
+            onPressed: _goToHistory,
+          ),
         ),
       ),
       const SizedBox(height: 40),
       Text(
         'Small steps still count.\nYou showed up for yourself this week.',
         textAlign: TextAlign.center,
-        style: GoogleFonts.inter(fontSize: 15, height: 1.4, color: const Color(0xFF7A9A4A)),
+        style: GoogleFonts.inter(
+          fontSize: 15,
+          height: 1.4,
+          color: const Color(0xFF7A9A4A),
+        ),
       ),
     ];
   }
@@ -235,10 +257,18 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('Days logged',
-                                style: AppTextStyles.heading.copyWith(fontSize: 18)),
-                            Text('${s.daysLogged} / 7',
-                                style: AppTextStyles.heading.copyWith(fontSize: 32)),
+                            Text(
+                              'Days logged',
+                              style: AppTextStyles.heading.copyWith(
+                                fontSize: 18,
+                              ),
+                            ),
+                            Text(
+                              '${s.daysLogged} / 7',
+                              style: AppTextStyles.heading.copyWith(
+                                fontSize: 32,
+                              ),
+                            ),
                           ],
                         ),
                       ),
@@ -256,7 +286,11 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
                 ],
               ),
             ),
-            const VerticalDivider(width: 20, thickness: 1, color: Color(0xFF9E9E9E)),
+            const VerticalDivider(
+              width: 20,
+              thickness: 1,
+              color: Color(0xFF9E9E9E),
+            ),
             // Right: most common mood
             Expanded(
               flex: 10,
@@ -265,11 +299,17 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
                 children: [
                   Text(
                     'Most common mood',
-                    style: GoogleFonts.inter(fontSize: 13, color: AppColors.darkGreen),
+                    style: GoogleFonts.inter(
+                      fontSize: 13,
+                      color: AppColors.darkGreen,
+                    ),
                   ),
                   const SizedBox(height: 10),
                   if (s.topMood == null)
-                    Text('—', style: AppTextStyles.heading.copyWith(fontSize: 22))
+                    Text(
+                      '—',
+                      style: AppTextStyles.heading.copyWith(fontSize: 22),
+                    )
                   else
                     Row(
                       children: [
@@ -281,7 +321,9 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
                             children: [
                               Text(
                                 AppMoods.byKey(s.topMood!).label,
-                                style: AppTextStyles.heading.copyWith(fontSize: 22),
+                                style: AppTextStyles.heading.copyWith(
+                                  fontSize: 22,
+                                ),
                               ),
                               Text(
                                 _daysText(s.topMoodDays),
@@ -306,7 +348,9 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
 
   // ---------- Most common trigger (pink card) ----------
   Widget _triggerCard(WeeklySummary s) {
-    final trigger = s.topTrigger == null ? null : AppTriggers.byKey(s.topTrigger!);
+    final trigger = s.topTrigger == null
+        ? null
+        : AppTriggers.byKey(s.topTrigger!);
 
     return Container(
       padding: const EdgeInsets.fromLTRB(16, 18, 16, 20),
@@ -323,8 +367,10 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('Most common trigger',
-                    style: AppTextStyles.heading.copyWith(fontSize: 18)),
+                Text(
+                  'Most common trigger',
+                  style: AppTextStyles.heading.copyWith(fontSize: 18),
+                ),
                 const SizedBox(height: 4),
                 Text(
                   trigger?.label ?? '—',
@@ -333,7 +379,10 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
                 if (trigger != null)
                   Text(
                     _daysText(s.topTriggerDays),
-                    style: GoogleFonts.inter(fontSize: 15, color: AppColors.mediumGreen),
+                    style: GoogleFonts.inter(
+                      fontSize: 15,
+                      color: AppColors.mediumGreen,
+                    ),
                   ),
               ],
             ),
@@ -346,7 +395,11 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
   // ---------- Small helpers ----------
   String _daysText(int days) => '$days ${days == 1 ? 'day' : 'days'}';
 
-  Widget _iconCircle(IconData icon, Color color, {Color iconColor = Colors.black}) {
+  Widget _iconCircle(
+    IconData icon,
+    Color color, {
+    Color iconColor = Colors.black,
+  }) {
     return Container(
       width: 56,
       height: 56,

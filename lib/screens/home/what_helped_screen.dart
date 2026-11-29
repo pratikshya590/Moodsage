@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../core/constants/moods.dart';
 import '../../core/routes.dart';
 import '../../core/theme/app_colors.dart';
@@ -80,11 +81,17 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
   // Submit: save the ticked options + note, then go back (Home or Entry Detail)
   Future<void> _submit() async {
     if (_selected.isEmpty && _noteCtrl.text.trim().isEmpty) {
-      _showMessage('Choose at least one option, or tap "Skip for now".', error: true);
+      _showMessage(
+        'Choose at least one option, or tap "Skip for now".',
+        error: true,
+      );
       return;
     }
     if (_id == null) {
-      _showMessage('Entry not found. Please save your mood again.', error: true);
+      _showMessage(
+        'Entry not found. Please save your mood again.',
+        error: true,
+      );
       return;
     }
 
@@ -96,7 +103,11 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
           .map((h) => h.key)
           .toList();
 
-      await MoodService.instance.saveWhatHelped(_id!, keys, _noteCtrl.text.trim());
+      await MoodService.instance.saveWhatHelped(
+        _id!,
+        keys,
+        _noteCtrl.text.trim(),
+      );
       if (!mounted) return;
       _showMessage('Saved. Thank you for reflecting 🌿');
 
@@ -115,7 +126,11 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
 
   // Skip: nothing saved → show personalised suggestions for this entry
   void _skipToSuggestions() {
-    Navigator.pushReplacementNamed(context, AppRoutes.suggestions, arguments: _id);
+    Navigator.pushReplacementNamed(
+      context,
+      AppRoutes.suggestions,
+      arguments: _id,
+    );
   }
 
   void _showMessage(String message, {bool error = false}) {
@@ -167,14 +182,18 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
         Align(
           alignment: Alignment.topLeft,
           child: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new, size: 24),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              size: 22,
+              color: Colors.black,
+            ),
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.white.withValues(alpha: 0.85),
+            ),
             onPressed: () => Navigator.maybePop(context),
           ),
         ),
-        const Align(
-          alignment: Alignment.topRight,
-          child: AppLogo(height: 80),
-        ),
+        const Align(alignment: Alignment.topRight, child: AppLogo(height: 80)),
         Padding(
           padding: const EdgeInsets.only(top: 110, left: 84),
           child: Column(
@@ -182,12 +201,18 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
             children: [
               Text(
                 'What Helped you\nfeel better?',
-                style: AppTextStyles.heading.copyWith(fontSize: 34, height: 1.15),
+                style: AppTextStyles.heading.copyWith(
+                  fontSize: 34,
+                  height: 1.15,
+                ),
               ),
               const SizedBox(height: 8),
               Text(
                 'Tell us what helped, so we can personalize your support over time.',
-                style: AppTextStyles.subtitle.copyWith(fontSize: 15, height: 1.3),
+                style: AppTextStyles.subtitle.copyWith(
+                  fontSize: 15,
+                  height: 1.3,
+                ),
               ),
             ],
           ),
@@ -207,7 +232,10 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
           Row(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: _tileFill,
                   borderRadius: BorderRadius.circular(22),
@@ -216,7 +244,11 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.eco, size: 20, color: AppColors.mediumGreen),
+                    const Icon(
+                      Icons.eco,
+                      size: 20,
+                      color: AppColors.mediumGreen,
+                    ),
                     const SizedBox(width: 6),
                     Text(
                       'What Helped?',
@@ -233,7 +265,10 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
                 child: Text(
                   '(Select all that apply)',
                   textAlign: TextAlign.right,
-                  style: GoogleFonts.inter(fontSize: 12, color: AppColors.greyText),
+                  style: GoogleFonts.inter(
+                    fontSize: 12,
+                    color: AppColors.greyText,
+                  ),
                 ),
               ),
             ],
@@ -245,7 +280,9 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
               return Wrap(
                 spacing: 12,
                 runSpacing: 14,
-                children: AppHelped.all.map((h) => _optionTile(h, width)).toList(),
+                children: AppHelped.all
+                    .map((h) => _optionTile(h, width))
+                    .toList(),
               );
             },
           ),
@@ -268,7 +305,9 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
           color: _tileFill,
           borderRadius: BorderRadius.circular(22),
           border: Border.all(
-            color: selected ? AppColors.mediumGreen : AppColors.lightGreenBorder,
+            color: selected
+                ? AppColors.mediumGreen
+                : AppColors.lightGreenBorder,
             width: selected ? 1.5 : 1,
           ),
         ),
@@ -366,11 +405,17 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
               fillColor: Colors.white,
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(20),
-                borderSide: const BorderSide(color: Color(0xFF4E6B2E), width: 1.2),
+                borderSide: const BorderSide(
+                  color: Color(0xFF4E6B2E),
+                  width: 1.2,
+                ),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(20),
-                borderSide: const BorderSide(color: AppColors.primaryGreen, width: 2),
+                borderSide: const BorderSide(
+                  color: AppColors.primaryGreen,
+                  width: 2,
+                ),
               ),
             ),
           ),
@@ -389,13 +434,18 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
           backgroundColor: _cream,
           side: const BorderSide(color: Color(0xFF4E6B2E), width: 1.2),
           padding: const EdgeInsets.symmetric(vertical: 10),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(28),
+          ),
         ),
         child: Column(
           children: [
             Text(
               'Skip for now',
-              style: AppTextStyles.heading.copyWith(fontSize: 20, color: Colors.black),
+              style: AppTextStyles.heading.copyWith(
+                fontSize: 20,
+                color: Colors.black,
+              ),
             ),
             Text(
               'Go to Personalized suggestions',

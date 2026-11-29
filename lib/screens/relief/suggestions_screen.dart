@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+
 import '../../core/routes.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -123,7 +124,8 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
 
   // ---------- Actions ----------
 
-  void _openInstantCalm() => Navigator.pushNamed(context, AppRoutes.instantCalm);
+  void _openInstantCalm() =>
+      Navigator.pushNamed(context, AppRoutes.instantCalm);
 
   // sound = 'rain', 'nature' or 'lofi' (null = let the user choose)
   void _openSounds([String? sound]) =>
@@ -150,7 +152,10 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('5-minute stretch', style: AppTextStyles.heading.copyWith(fontSize: 26)),
+            Text(
+              '5-minute stretch',
+              style: AppTextStyles.heading.copyWith(fontSize: 26),
+            ),
             const SizedBox(height: 4),
             Text(
               'Move slowly and stop if anything hurts.',
@@ -167,11 +172,16 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
                       backgroundColor: AppColors.primaryGreen,
                       child: Text(
                         '${i + 1}',
-                        style: const TextStyle(color: Colors.white, fontSize: 13),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 13,
+                        ),
                       ),
                     ),
                     const SizedBox(width: 12),
-                    Expanded(child: Text(steps[i].$1, style: AppTextStyles.body)),
+                    Expanded(
+                      child: Text(steps[i].$1, style: AppTextStyles.body),
+                    ),
                     Text(
                       steps[i].$2,
                       style: AppTextStyles.body.copyWith(
@@ -203,7 +213,11 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
           final quotes = _quotes;
           final quote = quotes[_quoteIndex % quotes.length];
           return AlertDialog(
-            icon: const Icon(Icons.favorite_border, color: AppColors.primaryGreen, size: 36),
+            icon: const Icon(
+              Icons.favorite_border,
+              color: AppColors.primaryGreen,
+              size: 36,
+            ),
             content: Text(
               quote,
               textAlign: TextAlign.center,
@@ -262,7 +276,10 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
                   Text(
                     'Go to Instant\ncalm Mode',
                     textAlign: TextAlign.center,
-                    style: GoogleFonts.inter(fontSize: 11, color: AppColors.mediumGreen),
+                    style: GoogleFonts.inter(
+                      fontSize: 11,
+                      color: AppColors.mediumGreen,
+                    ),
                   ),
                 ],
               ),
@@ -282,7 +299,11 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
                   _soundChip('Lo-fi', 'lofi'),
                 ],
               ),
-              action: _pillButton('Play', leading: Icons.play_arrow, onTap: _openSounds),
+              action: _pillButton(
+                'Play',
+                leading: Icons.play_arrow,
+                onTap: _openSounds,
+              ),
             ),
             _card(
               id: 'movement',
@@ -326,14 +347,18 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
         Align(
           alignment: Alignment.topLeft,
           child: IconButton(
-            icon: const Icon(Icons.arrow_back_ios_new, size: 24),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              size: 22,
+              color: Colors.black,
+            ),
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.white.withValues(alpha: 0.85),
+            ),
             onPressed: () => Navigator.maybePop(context),
           ),
         ),
-        const Align(
-          alignment: Alignment.topRight,
-          child: AppLogo(height: 80),
-        ),
+        const Align(alignment: Alignment.topRight, child: AppLogo(height: 80)),
         Padding(
           padding: const EdgeInsets.only(top: 130, left: 64),
           child: Column(
@@ -362,7 +387,10 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
                     ),
                     const TextSpan(text: "\nand what's affecting you,"),
                   ],
-                  style: AppTextStyles.heading.copyWith(fontSize: 26, height: 1.25),
+                  style: AppTextStyles.heading.copyWith(
+                    fontSize: 26,
+                    height: 1.25,
+                  ),
                 ),
               ),
               const SizedBox(height: 6),
@@ -397,7 +425,9 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
           color: const Color(0xFFF9F9F9),
           borderRadius: BorderRadius.circular(28),
           border: Border.all(
-            color: recommended ? AppColors.mediumGreen : AppColors.lightGreenBorder,
+            color: recommended
+                ? AppColors.mediumGreen
+                : AppColors.lightGreenBorder,
             width: recommended ? 2 : 1.5,
           ),
         ),
@@ -444,10 +474,7 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
                       color: AppColors.mediumGreen,
                     ),
                   ),
-                  if (extra != null) ...[
-                    const SizedBox(height: 8),
-                    extra,
-                  ],
+                  if (extra != null) ...[const SizedBox(height: 8), extra],
                 ],
               ),
             ),
@@ -468,7 +495,9 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
   }) {
     return Material(
       color: AppColors.primaryGreen,
-      shape: const StadiumBorder(side: BorderSide(color: AppColors.lightGreenBorder)),
+      shape: const StadiumBorder(
+        side: BorderSide(color: AppColors.lightGreenBorder),
+      ),
       child: InkWell(
         customBorder: const StadiumBorder(),
         onTap: onTap,

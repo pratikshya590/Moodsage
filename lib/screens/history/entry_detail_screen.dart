@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:intl/intl.dart';
+
 import '../../core/constants/moods.dart';
 import '../../core/routes.dart';
 import '../../core/theme/app_colors.dart';
@@ -89,7 +90,11 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
     if (Navigator.canPop(context)) {
       Navigator.pop(context);
     } else {
-      Navigator.pushNamedAndRemoveUntil(context, AppRoutes.history, (r) => false);
+      Navigator.pushNamedAndRemoveUntil(
+        context,
+        AppRoutes.history,
+        (r) => false,
+      );
     }
   }
 
@@ -119,22 +124,24 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
     try {
       await MoodService.instance.deleteEntry(_entry!.id);
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Entry deleted')),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Entry deleted')));
       _goBack(); // History reloads when we come back
     } on ApiException catch (e) {
       if (!mounted) return;
       setState(() => _deleting = false);
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(e.message)),
-      );
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.message)));
     }
   }
 
   // Open "What helped?" for this entry, then reload to show the answer
   Future<void> _openWhatHelped() async {
-    await Navigator.pushNamed(context, AppRoutes.whatHelped, arguments: _entry!.id);
+    await Navigator.pushNamed(
+      context,
+      AppRoutes.whatHelped,
+      arguments: _entry!.id,
+    );
     if (mounted) _load(showSpinner: true);
   }
 
@@ -144,11 +151,7 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
       body: LeafBackground(
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-          children: [
-            _header(),
-            const SizedBox(height: 24),
-            ..._body(),
-          ],
+          children: [_header(), const SizedBox(height: 24), ..._body()],
         ),
       ),
     );
@@ -163,7 +166,14 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
           Align(
             alignment: Alignment.topLeft,
             child: IconButton(
-              icon: const Icon(Icons.arrow_back_ios_new, size: 24),
+              icon: const Icon(
+                Icons.arrow_back_ios_new,
+                size: 22,
+                color: Colors.black,
+              ),
+              style: IconButton.styleFrom(
+                backgroundColor: Colors.white.withValues(alpha: 0.85),
+              ),
               onPressed: _goBack,
             ),
           ),
@@ -231,11 +241,17 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
             children: [
               Text(
                 DateFormat('MMM d, y').format(entry.createdAt),
-                style: GoogleFonts.inter(fontSize: 14, color: AppColors.mediumGreen),
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: AppColors.mediumGreen,
+                ),
               ),
               Text(
                 DateFormat('h:mm a').format(entry.createdAt),
-                style: GoogleFonts.inter(fontSize: 14, color: AppColors.mediumGreen),
+                style: GoogleFonts.inter(
+                  fontSize: 14,
+                  color: AppColors.mediumGreen,
+                ),
               ),
             ],
           ),
@@ -245,11 +261,17 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
             children: [
               MoodEmoji(mood: mood, size: 50),
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 7,
+                ),
                 decoration: BoxDecoration(
                   color: _chipFill,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: AppColors.lightGreenBorder, width: 1.5),
+                  border: Border.all(
+                    color: AppColors.lightGreenBorder,
+                    width: 1.5,
+                  ),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -258,7 +280,10 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
                     const SizedBox(width: 6),
                     Text(
                       trigger.label,
-                      style: GoogleFonts.inter(fontSize: 15, color: AppColors.darkGreen),
+                      style: GoogleFonts.inter(
+                        fontSize: 15,
+                        color: AppColors.darkGreen,
+                      ),
                     ),
                   ],
                 ),
@@ -278,7 +303,9 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
       child: Text(
         entry.note.isEmpty ? 'No note added.' : entry.note,
         style: _bodyText.copyWith(
-          color: entry.note.isEmpty ? AppColors.greyText : AppColors.mediumGreen,
+          color: entry.note.isEmpty
+              ? AppColors.greyText
+              : AppColors.mediumGreen,
         ),
       ),
     );
@@ -286,17 +313,24 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
 
   // ---------- "What helped" (as a sentence) ----------
   Widget _whatHelpedCard(MoodEntry entry) {
-    final labels = entry.whatHelped.map((k) => AppHelped.byKey(k).label).toList();
+    final labels = entry.whatHelped
+        .map((k) => AppHelped.byKey(k).label)
+        .toList();
     final hasAnything = labels.isNotEmpty || entry.helpedNote.isNotEmpty;
 
     return _section(
-      icon: const Icon(Icons.favorite_border, size: 26, color: Color(0xFFE53935)),
+      icon: const Icon(
+        Icons.favorite_border,
+        size: 26,
+        color: Color(0xFFE53935),
+      ),
       title: 'What helped',
       child: hasAnything
           ? Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (labels.isNotEmpty) Text('${labels.join(', ')}.', style: _bodyText),
+                if (labels.isNotEmpty)
+                  Text('${labels.join(', ')}.', style: _bodyText),
                 if (entry.helpedNote.isNotEmpty) ...[
                   if (labels.isNotEmpty) const SizedBox(height: 8),
                   Text(entry.helpedNote, style: _bodyText),
@@ -315,7 +349,9 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
                   onPressed: _openWhatHelped,
                   icon: const Icon(Icons.add_circle_outline),
                   label: const Text('Add what helped'),
-                  style: TextButton.styleFrom(foregroundColor: AppColors.linkGreen),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.linkGreen,
+                  ),
                 ),
               ],
             ),
@@ -332,7 +368,9 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
         style: OutlinedButton.styleFrom(
           backgroundColor: _deleteFill,
           side: const BorderSide(color: _deleteBorder, width: 1.2),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+          ),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -350,7 +388,11 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
   }
 
   // ---------- Small helpers ----------
-  Widget _section({required Widget icon, required String title, required Widget child}) {
+  Widget _section({
+    required Widget icon,
+    required String title,
+    required Widget child,
+  }) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
@@ -373,11 +415,11 @@ class _EntryDetailScreenState extends State<EntryDetailScreen> {
   }
 
   TextStyle get _bodyText => GoogleFonts.inter(
-        fontSize: 15,
-        height: 1.5,
-        letterSpacing: 0.6,
-        color: AppColors.mediumGreen,
-      );
+    fontSize: 15,
+    height: 1.5,
+    letterSpacing: 0.6,
+    color: AppColors.mediumGreen,
+  );
 
   BoxDecoration _cardDecoration() {
     return BoxDecoration(
