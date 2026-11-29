@@ -33,6 +33,21 @@ class _InstantCalmScreenState extends State<InstantCalmScreen> {
     'Rest is not giving up. It is taking care of yourself.',
     'Feelings are visitors. Let them come and go.',
     'Be as kind to yourself as you would be to a friend.',
+    'You do not have to have it all figured out today.',
+    'One slow breath can change the next minute.',
+    'It is okay to take things one hour at a time.',
+    'Your feelings are valid, even the messy ones.',
+    'Progress is still progress, no matter how small.',
+    'You have made it through hard days before.',
+    'Let today be gentle.',
+    'Pausing is part of moving forward.',
+    'You are allowed to ask for help.',
+    'This feeling will not last forever.',
+    'Notice one good thing around you right now.',
+    'Your worth is not measured by how productive you are.',
+    'Drink some water, stretch, and start again.',
+    'Being calm is a skill, and you are practising it.',
+    'Today you only need to do your best, not be perfect.',
   ];
   int _quoteIndex = 0;
 
