@@ -26,6 +26,10 @@ class ReminderService {
   /// True on Android (where notifications work)
   bool get supported => !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
 
+  AndroidFlutterLocalNotificationsPlugin? get _android =>
+      _plugin.resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin>();
+
   /// Called once in main(): loads the saved choice and re-schedules if needed
   Future<void> init() async {
     final prefs = await SharedPreferences.getInstance();
@@ -60,9 +64,7 @@ class ReminderService {
     }
 
     // Android 13+ asks the user for permission to show notifications
-    final android = _plugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
-    final granted = await android?.requestNotificationsPermission() ?? true;
+    final granted = await _android?.requestNotificationsPermission() ?? true;
     if (!granted) {
       enabled = false;
       await _save();
@@ -88,7 +90,23 @@ class ReminderService {
     var next = DateTime(now.year, now.month, now.day, time.hour, time.minute);
     if (!next.isAfter(now)) next = next.add(const Duration(days: 1));
 
-    await _plugin.zonedSchedule(
+    // Exact time if the phone allows exact alarms, otherwise "around" the time
+    final canExact = await _android?.canScheduleExactNotifications() ?? false;
+    final mode = canExact
+        ? AndroidScheduleMode.exactAllowWhileIdle
+        : AndroidScheduleMode.inexactAllowWhileIdle;
+
+    try {
+      await _zonedSchedule(next, mode);
+    } catch (e) {
+      // Safety net: if exact scheduling is refused, fall back to inexact
+      debugPrint('Exact reminder failed, using inexact: $e');
+      await _zonedSchedule(next, AndroidScheduleMode.inexactAllowWhileIdle);
+    }
+  }
+
+  Future<void> _zonedSchedule(DateTime next, AndroidScheduleMode mode) {
+    return _plugin.zonedSchedule(
       _notificationId,
       'How are you feeling today? 🌿',
       'Take a moment to check in with your mood on Moodsage.',
@@ -102,7 +120,7 @@ class ReminderService {
           priority: Priority.high,
         ),
       ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      androidScheduleMode: mode,
       matchDateTimeComponents: DateTimeComponents.time, // repeat daily
     );
   }

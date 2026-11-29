@@ -46,7 +46,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _pickTime() async {
-    final picked = await showTimePicker(context: context, initialTime: _reminderTime);
+    final picked = await showTimePicker(
+      context: context,
+      initialTime: _reminderTime,
+      // Always show the 12-hour clock with AM/PM buttons,
+      // even on phones set to 24-hour time (avoids picking 3 AM by mistake)
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: false),
+        child: child!,
+      ),
+    );
     if (picked == null || !mounted) return;
     final active = await ReminderService.instance.update(on: true, at: picked);
     if (!mounted) return;
@@ -63,7 +72,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } else if (!ReminderService.instance.supported) {
       _showMessage('Saved. Reminders work in the Android app.');
     } else if (active) {
-      _showMessage('Daily reminder set for ${_reminderTime.format(context)}');
+      _showMessage('Daily reminder set for ${_formatTime(_reminderTime)}');
     } else {
       _showMessage('Please allow notifications for Moodsage in your phone settings.',
           error: true);
@@ -259,7 +268,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         const Icon(Icons.access_time, size: 18, color: AppColors.darkGreen),
                         const SizedBox(width: 6),
                         Text(
-                          _reminderTime.format(context),
+                          _formatTime(_reminderTime),
                           style: GoogleFonts.inter(fontSize: 14, color: AppColors.darkGreen),
                         ),
                         const Icon(Icons.chevron_right, size: 18, color: AppColors.darkGreen),
@@ -354,6 +363,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   // ---------- Small helpers ----------
+
+  // Shows the time as e.g. "8:00 PM" on every phone (never "20:00")
+  String _formatTime(TimeOfDay t) =>
+      MaterialLocalizations.of(context).formatTimeOfDay(t, alwaysUse24HourFormat: false);
+
   TextStyle get _titleStyle => AppTextStyles.heading.copyWith(fontSize: 22);
 
   TextStyle get _subtitleStyle =>
