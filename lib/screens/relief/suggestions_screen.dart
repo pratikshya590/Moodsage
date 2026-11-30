@@ -91,7 +91,8 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
     }
   }
 
-  // Affirmations chosen for the mood
+  // Affirmations chosen for the mood (15 for each group, so users can keep
+  // tapping "Another" without running out)
   List<String> get _quotes {
     switch (_entry?.mood) {
       case 'sad':
@@ -100,24 +101,72 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
           "It's okay to have hard days. You don't have to carry everything at once.",
           'This feeling is real, and it will pass.',
           'Be as kind to yourself as you would be to a good friend.',
+          'Crying is not weakness. It is your heart letting go of some weight.',
+          'You have survived every hard day so far.',
+          'Rest today. You can try again tomorrow.',
+          'You are allowed to feel sad and still be strong.',
+          'Even the longest night ends with morning.',
+          'Small comforts count: a warm drink, a soft blanket, a deep breath.',
+          'You matter, even on the days you feel invisible.',
+          'Healing is not a straight line, and that is okay.',
+          'Reach out to someone you trust. You do not have to do this alone.',
+          'Your feelings make sense. Give them a little room.',
+          'One gentle step is enough for today.',
+          'Better days are still ahead of you.',
         ];
       case 'angry':
         return const [
           'Pause. Breathe. You can choose your next step calmly.',
           "Your feelings are valid. You don't have to act on them right now.",
           'One slow breath at a time is enough.',
+          'Anger is a signal, not a command.',
+          'Step away for a moment. The problem will still be there, but calmer.',
+          'You can be upset and still be kind to yourself.',
+          'Breathe in for four, out for six. Let your shoulders drop.',
+          'Not every thought needs an answer right now.',
+          'Give yourself space before you give a reply.',
+          'You are in control of what you do next.',
+          'Let the heat pass. Clear thinking comes after.',
+          'It is okay to walk away and come back later.',
+          'Unclench your jaw. Relax your hands. Breathe out slowly.',
+          'Calm words carry further than loud ones.',
+          'This moment will pass. You do not have to fix it right now.',
         ];
       case 'happy':
         return const [
           'Notice this good moment and let it stay a little longer.',
           'You deserve to feel this way.',
           'Share a little of this joy with someone today.',
+          'Remember what made today good, so you can come back to it.',
+          'Happiness grows when you notice it.',
+          'Thank yourself for the small steps that led here.',
+          'Let this feeling remind you that good days do come.',
+          'Smile at how far you have come.',
+          'Write down one thing you are grateful for today.',
+          'Your joy is worth celebrating, however small it is.',
+          'Carry this calm with you into tomorrow.',
+          'Good moments are worth pausing for.',
+          'Let yourself enjoy this without waiting for the next worry.',
+          'Kindness to others starts with how you treat yourself.',
+          'Today is proof that things can feel light again.',
         ];
       default:
         return const [
           'Small steps still move you forward.',
           'You are doing better than you think.',
           'Rest is not giving up. It is taking care of yourself.',
+          'Breathe. This moment is enough.',
+          'You do not have to have it all figured out today.',
+          'Progress is still progress, no matter how small.',
+          'Let today be gentle.',
+          'Drink some water, stretch, and start again.',
+          'Your worth is not measured by how productive you are.',
+          'Notice one good thing around you right now.',
+          'Pausing is part of moving forward.',
+          'Today you only need to do your best, not be perfect.',
+          'A calm mind starts with one slow breath.',
+          'It is okay to take things one hour at a time.',
+          'Be patient with yourself. You are still growing.',
         ];
     }
   }
