@@ -16,6 +16,7 @@ import '../../widgets/leaf_background.dart';
 // Deep Sleep Sounds screen. Owner: Deepsuma Dhakal (Person C)
 // Opened from Home, Instant Calm and Suggestions. It can receive a sound id
 // ('rain', 'nature', 'lofi', 'ocean') to start with that sound.
+// 12 sounds, 3 per category (e.g. rain, rain_thunder, rain_wind).
 // Sound files: assets/sounds/<id>.mp3   Pictures: assets/images/sleep_<id>.jpg
 // Missing files are handled: a message (sound) or a coloured box (picture).
 class DeepSleepScreen extends StatefulWidget {
@@ -47,7 +48,9 @@ class _Sound {
 }
 
 class _DeepSleepScreenState extends State<DeepSleepScreen> {
+  // 12 sounds: 3 in each category (added more after user feedback)
   static const _sounds = [
+    // ----- Rain -----
     _Sound(
       'rain',
       'Rain',
@@ -57,6 +60,23 @@ class _DeepSleepScreenState extends State<DeepSleepScreen> {
       Color(0xFF8FA98A),
     ),
     _Sound(
+      'rain_thunder',
+      'Rain & Thunder',
+      'rain',
+      'Steady rain with soft, distant thunder.',
+      Icons.thunderstorm,
+      Color(0xFF5E6B7A),
+    ),
+    _Sound(
+      'rain_wind',
+      'Rain & Wind',
+      'rain',
+      'Rain and a gentle breeze through the trees.',
+      Icons.air,
+      Color(0xFF7A8F9A),
+    ),
+    // ----- Ocean -----
+    _Sound(
       'ocean',
       'Ocean Waves',
       'ocean',
@@ -64,6 +84,23 @@ class _DeepSleepScreenState extends State<DeepSleepScreen> {
       Icons.waves,
       Color(0xFF3E8E8E),
     ),
+    _Sound(
+      'ocean_calm',
+      'Calm Shore',
+      'ocean',
+      'Soft waves on a quiet beach.',
+      Icons.beach_access,
+      Color(0xFF5FA8A8),
+    ),
+    _Sound(
+      'ocean_storm',
+      'Ocean Storm',
+      'ocean',
+      'Deep waves and rolling thunder far out at sea.',
+      Icons.thunderstorm,
+      Color(0xFF2F5D6B),
+    ),
+    // ----- Nature -----
     _Sound(
       'forest',
       'Forest',
@@ -73,12 +110,45 @@ class _DeepSleepScreenState extends State<DeepSleepScreen> {
       Color(0xFF4E6B3A),
     ),
     _Sound(
+      'forest_stream',
+      'Forest Stream',
+      'nature',
+      'A flowing stream among the trees.',
+      Icons.water,
+      Color(0xFF5C7F4A),
+    ),
+    _Sound(
+      'forest_night',
+      'Night Forest',
+      'nature',
+      'Crickets and a calm night in the woods.',
+      Icons.nightlight_round,
+      Color(0xFF34452C),
+    ),
+    // ----- Lo-fi -----
+    _Sound(
       'lofi',
       'Lo-fi Music',
       'lofi',
       'Soft beats for a calm and cozy night.',
       Icons.headphones,
       Color(0xFFE07A5F),
+    ),
+    _Sound(
+      'lofi_piano',
+      'Lo-fi Piano',
+      'lofi',
+      'Gentle piano with slow, relaxing beats.',
+      Icons.piano,
+      Color(0xFFC9705A),
+    ),
+    _Sound(
+      'lofi_chill',
+      'Chill Lo-fi',
+      'lofi',
+      'Mellow beats to help you switch off.',
+      Icons.music_note,
+      Color(0xFFB0644F),
     ),
   ];
 
