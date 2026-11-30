@@ -403,13 +403,13 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           // Round icon from Figma (calm_icon.png / sleep_icon.png)
           Container(
-            width: 56,
-            height: 56,
-            padding: const EdgeInsets.all(9),
+            width: 48,
+            height: 48,
+            padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(color: iconBg, shape: BoxShape.circle),
             child: Image.asset(iconAsset, fit: BoxFit.contain),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -426,18 +426,23 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
                 const SizedBox(height: 4),
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Icon(metaIcon, size: 15, color: AppColors.darkGreen),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 1),
+                      child: Icon(metaIcon, size: 15, color: AppColors.darkGreen),
+                    ),
                     const SizedBox(width: 4),
+                    // Wraps onto a second line instead of being cut off with "..."
                     Flexible(
                       child: Text(
                         meta,
+                        softWrap: true,
                         style: AppTextStyles.body.copyWith(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: AppColors.darkGreen,
                         ),
-                        overflow: TextOverflow.ellipsis,
                       ),
                     ),
                   ],
@@ -450,7 +455,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onPressed: () => Navigator.pushNamed(context, route),
             style: ElevatedButton.styleFrom(
               minimumSize: const Size(0, 38),
-              padding: const EdgeInsets.symmetric(horizontal: 14),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               textStyle: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
             ),
             child: Row(

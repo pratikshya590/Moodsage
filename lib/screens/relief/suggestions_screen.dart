@@ -360,12 +360,16 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
         ),
         const Align(alignment: Alignment.topRight, child: AppLogo(height: 80)),
         Padding(
-          padding: const EdgeInsets.only(top: 130, left: 64),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+          padding: const EdgeInsets.only(top: 130, left: 8, right: 8),
+          // Full width, so the centred text sits in the middle of the screen
+          child: SizedBox(
+            width: double.infinity,
+            child: Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
                 'YOUR PERSONALIZED SUPPORT',
+                textAlign: TextAlign.center,
                 style: GoogleFonts.inter(
                   fontSize: 12,
                   letterSpacing: 0.6,
@@ -392,13 +396,16 @@ class _SuggestionsScreenState extends State<SuggestionsScreen> {
                     height: 1.25,
                   ),
                 ),
+                textAlign: TextAlign.center,
               ),
               const SizedBox(height: 6),
               Text(
                 'here are a few things you could try',
+                textAlign: TextAlign.center,
                 style: AppTextStyles.subtitle.copyWith(fontSize: 15),
               ),
             ],
+          ),
           ),
         ),
       ],

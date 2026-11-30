@@ -93,7 +93,14 @@ class _MoodChartScreenState extends State<MoodChartScreen> {
         Align(
           alignment: Alignment.topLeft,
           child: IconButton(
-            icon: const Icon(Icons.arrow_back),
+            icon: const Icon(
+              Icons.arrow_back_ios_new,
+              size: 22,
+              color: Colors.black,
+            ),
+            style: IconButton.styleFrom(
+              backgroundColor: Colors.white.withValues(alpha: 0.85),
+            ),
             onPressed: () => Navigator.maybePop(context),
           ),
         ),

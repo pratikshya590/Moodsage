@@ -195,12 +195,13 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
         ),
         const Align(alignment: Alignment.topRight, child: AppLogo(height: 80)),
         Padding(
-          padding: const EdgeInsets.only(top: 110, left: 84),
+          padding: const EdgeInsets.only(top: 110, left: 8, right: 8),
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
               Text(
                 'What Helped you\nfeel better?',
+                textAlign: TextAlign.center,
                 style: AppTextStyles.heading.copyWith(
                   fontSize: 34,
                   height: 1.15,
@@ -209,6 +210,7 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
               const SizedBox(height: 8),
               Text(
                 'Tell us what helped, so we can personalize your support over time.',
+                textAlign: TextAlign.center,
                 style: AppTextStyles.subtitle.copyWith(
                   fontSize: 15,
                   height: 1.3,
@@ -300,7 +302,7 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
       child: Container(
         width: width,
         height: 60,
-        padding: const EdgeInsets.symmetric(horizontal: 8),
+        padding: const EdgeInsets.symmetric(horizontal: 6),
         decoration: BoxDecoration(
           color: _tileFill,
           borderRadius: BorderRadius.circular(22),
@@ -314,23 +316,24 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
         child: Row(
           children: [
             Container(
-              width: 38,
-              height: 38,
+              width: 32,
+              height: 32,
               decoration: BoxDecoration(
                 color: _iconCircle,
                 shape: BoxShape.circle,
                 border: Border.all(color: AppColors.lightGreenBorder),
               ),
-              child: Icon(option.icon, size: 20, color: Colors.black),
+              child: Icon(option.icon, size: 18, color: Colors.black),
             ),
-            const SizedBox(width: 8),
+            const SizedBox(width: 6),
+            // Smaller icon + text so whole words fit (no "Moveme nt")
             Expanded(
               child: Text(
                 option.label,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: GoogleFonts.inter(
-                  fontSize: 14,
+                  fontSize: 13,
                   height: 1.15,
                   color: AppColors.textDark,
                 ),
@@ -347,8 +350,8 @@ class _WhatHelpedScreenState extends State<WhatHelpedScreen> {
   Widget _tickCircle(bool selected) {
     return AnimatedContainer(
       duration: const Duration(milliseconds: 200),
-      width: 22,
-      height: 22,
+      width: 20,
+      height: 20,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: selected ? AppColors.mediumGreen : _emptyCircle,
